@@ -116,33 +116,35 @@ function JobDaySheetPage() {
       <h2 className="page-title">Job Day Sheet</h2>
 
       <form onSubmit={handleSubmit}>
-        <div className="field">
-          <label>Sending customer</label>
-          <input value={form.sendCustomer} onChange={e => update('sendCustomer', e.target.value)} required />
-        </div>
-        <div className="field">
-          <label>Sending address</label>
-          <input value={form.sendAddress} onChange={e => update('sendAddress', e.target.value)} required />
-        </div>
-        <div className="field">
-          <label>Receiving customer</label>
-          <input value={form.recvCustomer} onChange={e => update('recvCustomer', e.target.value)} required />
-        </div>
-        <div className="field">
-          <label>Receiving address</label>
-          <input value={form.recvAddress} onChange={e => update('recvAddress', e.target.value)} required />
-        </div>
-        <div className="field">
-          <label>Product picking up</label>
-          <input value={form.product} onChange={e => update('product', e.target.value)} required />
-        </div>
-        <div className="field">
-          <label>Reference numbers</label>
-          <input value={form.reference} onChange={e => update('reference', e.target.value)} required />
-        </div>
-        <div className="field">
-          <label>Weight of items</label>
-          <input value={form.weight} onChange={e => update('weight', e.target.value)} required />
+        <div className="form-grid">
+          <div className="field">
+            <label>Sending customer</label>
+            <input value={form.sendCustomer} onChange={e => update('sendCustomer', e.target.value)} required />
+          </div>
+          <div className="field">
+            <label>Sending address</label>
+            <input value={form.sendAddress} onChange={e => update('sendAddress', e.target.value)} required />
+          </div>
+          <div className="field">
+            <label>Receiving customer</label>
+            <input value={form.recvCustomer} onChange={e => update('recvCustomer', e.target.value)} required />
+          </div>
+          <div className="field">
+            <label>Receiving address</label>
+            <input value={form.recvAddress} onChange={e => update('recvAddress', e.target.value)} required />
+          </div>
+          <div className="field">
+            <label>Product picking up</label>
+            <input value={form.product} onChange={e => update('product', e.target.value)} required />
+          </div>
+          <div className="field">
+            <label>Reference numbers</label>
+            <input value={form.reference} onChange={e => update('reference', e.target.value)} required />
+          </div>
+          <div className="field full">
+            <label>Weight of items</label>
+            <input value={form.weight} onChange={e => update('weight', e.target.value)} required />
+          </div>
         </div>
 
         <button type="submit" disabled={!canSubmit}>Save day sheet</button>

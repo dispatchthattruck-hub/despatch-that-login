@@ -14,6 +14,7 @@
 
 body {
   font-family: 'Nunito', system-ui, sans-serif;
+  background: var(--bg);
 }
 
 .login-wrapper {
@@ -36,6 +37,35 @@ body {
 
 .fit-page {
   max-width: 480px;
+}
+
+/* Landscape / wider screens */
+@media (orientation: landscape) and (min-width: 800px) {
+  .login-wrapper {
+    padding: 1.5rem 2.5rem;
+    align-items: flex-start;
+    padding-top: 2rem;
+  }
+
+  .login-card,
+  .fit-page {
+    max-width: 900px;
+    width: 100%;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem 1.5rem;
+  }
+
+  .form-grid .field {
+    margin-bottom: 0;
+  }
+
+  .form-grid .full {
+    grid-column: 1 / -1;
+  }
 }
 
 .logo {
@@ -93,10 +123,13 @@ label {
   font-size: 0.85rem;
   margin-bottom: 0.4rem;
   color: var(--muted);
+  font-weight: 600;
 }
 
+input[type="text"],
 input[type="email"],
-input[type="password"] {
+input[type="password"],
+input {
   width: 100%;
   padding: 0.85rem 1rem;
   background: var(--input);
