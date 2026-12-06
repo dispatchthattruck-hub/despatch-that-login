@@ -208,14 +208,14 @@ function JobDaySheetPage({ onContinue, setSelectedJobs }: {
       sendContact: 'James Carter',
       sendPhone: '0412 345 678',
       sendAddress: '12 Industrial Rd',
-      sendSuburb: 'Smithfield NSW',
+      sendSuburb: 'Smithfield NSW 2164',
       sendArrive: '',
       sendDepart: '',
       recvCustomer: 'Harbour Steel',
       recvContact: 'Sarah Chen',
       recvPhone: '0423 987 654',
       recvAddress: '45 Wharf St',
-      recvSuburb: 'Port Botany NSW',
+      recvSuburb: 'Port Botany NSW 2036',
       recvArrive: '',
       recvDepart: '',
       product: 'Steel coil',
@@ -230,14 +230,14 @@ function JobDaySheetPage({ onContinue, setSelectedJobs }: {
       sendContact: 'Mark Wilson',
       sendPhone: '0431 222 111',
       sendAddress: '88 Mill Rd',
-      sendSuburb: 'Ingleburn NSW',
+      sendSuburb: 'Ingleburn NSW 2565',
       sendArrive: '',
       sendDepart: '',
       recvCustomer: 'Coastal Build',
       recvContact: 'Lisa Nguyen',
       recvPhone: '0455 888 999',
       recvAddress: '3 Dock Ave',
-      recvSuburb: 'Wollongong NSW',
+      recvSuburb: 'Wollongong NSW 2500',
       recvArrive: '',
       recvDepart: '',
       product: 'Hardwood packs',
@@ -276,11 +276,11 @@ function JobDaySheetPage({ onContinue, setSelectedJobs }: {
             <div className="detail-row"><span className="label">Sending customer</span><span>{job.sendCustomer}</span></div>
             <div className="detail-row"><span className="label">Sending contact</span><span>{job.sendContact}</span></div>
             <div className="detail-row"><span className="label">Sending phone</span><span>{job.sendPhone}</span></div>
-            <div className="detail-row"><span className="label">Sending address</span><span>{job.sendAddress}</span></div>
+            <div className="detail-row"><span className="label">Sending address</span><span>{job.sendAddress}, {job.sendSuburb}</span></div>
             <div className="detail-row"><span className="label">Receiving customer</span><span>{job.recvCustomer}</span></div>
             <div className="detail-row"><span className="label">Receiving contact</span><span>{job.recvContact}</span></div>
             <div className="detail-row"><span className="label">Receiving phone</span><span>{job.recvPhone}</span></div>
-            <div className="detail-row"><span className="label">Receiving address</span><span>{job.recvAddress}</span></div>
+            <div className="detail-row"><span className="label">Receiving address</span><span>{job.recvAddress}, {job.recvSuburb}</span></div>
             <div className="detail-row"><span className="label">Product</span><span>{job.product}</span></div>
             <div className="detail-row"><span className="label">Reference</span><span>{job.reference}</span></div>
             <div className="detail-row"><span className="label">Weight</span><span>{job.weight}</span></div>
@@ -329,7 +329,7 @@ function RunSheetPage({ jobs }: { jobs: Job[] }) {
               <span className="job-number">Stop {index + 1} — {job.jobNumber}</span>
             </div>
             <div className="job-details">
-              <div className="detail-row"><span className="label">Pickup suburb</span><span>{job.sendSuburb}</span></div>
+              <div className="detail-row"><span className="label">Pickup address</span><span>{job.sendAddress}, {job.sendSuburb}</span></div>
               <div className="detail-row time-row">
                 <span className="label">Arrive</span>
                 <input type="time" value={job.sendArrive} onChange={e => updateTime(job.id, 'sendArrive', e.target.value)} />
@@ -339,7 +339,7 @@ function RunSheetPage({ jobs }: { jobs: Job[] }) {
                 <input type="time" value={job.sendDepart} onChange={e => updateTime(job.id, 'sendDepart', e.target.value)} />
               </div>
               <SignaturePad label="Sending customer signature" onChange={data => updateSig(job.id, 'sendSignature', data)} />
-              <div className="detail-row"><span className="label">Delivery suburb</span><span>{job.recvSuburb}</span></div>
+              <div className="detail-row"><span className="label">Delivery address</span><span>{job.recvAddress}, {job.recvSuburb}</span></div>
               <div className="detail-row time-row">
                 <span className="label">Arrive</span>
                 <input type="time" value={job.recvArrive} onChange={e => updateTime(job.id, 'recvArrive', e.target.value)} />
