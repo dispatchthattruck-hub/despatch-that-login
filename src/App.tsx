@@ -26,7 +26,7 @@ function Logo({ size = 'normal' }: { size?: 'normal' | 'small' }) {
   )
 }
 
-function FitToDrivePage() {
+function FitToDrivePage({ onComplete }: { onComplete: () => void }) {
   const [checks, setChecks] = useState({
     fit: false,
     rest: false,
@@ -37,18 +37,12 @@ function FitToDrivePage() {
     licence: false,
   })
   const [declared, setDeclared] = useState(false)
-  const [submitted, setSubmitted] = useState(false)
 
   const allChecked = Object.values(checks).every(Boolean)
   const canProceed = allChecked && declared
 
   const toggle = (key: keyof typeof checks) => {
     setChecks(prev => ({ ...prev, [key]: !prev[key] }))
-  }
-
-  const handleDeclare = () => {
-    if (!canProceed) return
-    setSubmitted(true)
   }
 
   const items = [
@@ -66,47 +60,107 @@ function FitToDrivePage() {
       <Logo size="small" />
       <h2 className="page-title">Fit to Drive</h2>
 
-      {!submitted ? (
-        <>
-          <div className="checks">
-            {items.map(item => (
-              <label key={item.key} className="check-row">
-                <input type="checkbox" checked={checks[item.key]} onChange={() => toggle(item.key)} />
-                <span>{item.label}</span>
-              </label>
-            ))}
-          </div>
+      <div className="checks">
+        {items.map(item => (
+          <label key={item.key} className="check-row">
+            <input type="checkbox" checked={checks[item.key]} onChange={() => toggle(item.key)} />
+            <span>{item.label}</span>
+          </label>
+        ))}
+      </div>
 
-          <div className="declaration">
-            <label className="check-row">
-              <input type="checkbox" checked={declared} onChange={() => setDeclared(!declared)} disabled={!allChecked} />
-              <span>I declare that the above is true and correct</span>
-            </label>
-          </div>
+      <div className="declaration">
+        <label className="check-row">
+          <input type="checkbox" checked={declared} onChange={() => setDeclared(!declared)} disabled={!allChecked} />
+          <span>I declare that the above is true and correct</span>
+        </label>
+      </div>
 
-          {!canProceed && (
-            <p className="hard-rule">All items must be ticked to proceed</p>
-          )}
-
-          <button type="button" disabled={!canProceed} onClick={handleDeclare}>
-            Submit declaration
-          </button>
-        </>
-      ) : (
-        <div className="success">
-          <div className="success-icon">✓</div>
-          <p>Fit to drive declaration submitted</p>
-          <p className="muted">Recorded for HVNL compliance</p>
-        </div>
+      {!canProceed && (
+        <p className="hard-rule">All items must be ticked to proceed</p>
       )}
+
+      <button type="button" disabled={!canProceed} onClick={onComplete}>
+        Continue
+      </button>
+    </div>
+  )
+}
+
+function JobDaySheetPage() {
+  const [form, setForm] = useState({
+    sendCustomer: '',
+    sendAddress: '',
+    recvCustomer: '',
+    recvAddress: '',
+    product: '',
+    reference: '',
+    weight: '',
+  })
+
+  const update = (key: keyof typeof form, value: string) => {
+    setForm(prev => ({ ...prev, [key]: value }))
+  }
+
+  const canSubmit = Object.values(form).every(v => v.trim() !== '')
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!canSubmit) return
+    alert('Day sheet saved (demo)')
+  }
+
+  return (
+    <div className="login-card fit-page">
+      <Logo size="small" />
+      <h2 className="page-title">Job Day Sheet</h2>
+
+      <form onSubmit={handleSubmit}>
+        <div className="field">
+          <label>Sending customer</label>
+          <input value={form.sendCustomer} onChange={e => update('sendCustomer', e.target.value)} required />
+        </div>
+        <div className="field">
+          <label>Sending address</label>
+          <input value={form.sendAddress} onChange={e => update('sendAddress', e.target.value)} required />
+        </div>
+        <div className="field">
+          <label>Receiving customer</label>
+          <input value={form.recvCustomer} onChange={e => update('recvCustomer', e.target.value)} required />
+        </div>
+        <div className="field">
+          <label>Receiving address</label>
+          <input value={form.recvAddress} onChange={e => update('recvAddress', e.target.value)} required />
+        </div>
+        <div className="field">
+          <label>Product picking up</label>
+          <input value={form.product} onChange={e => update('product', e.target.value)} required />
+        </div>
+        <div className="field">
+          <label>Reference numbers</label>
+          <input value={form.reference} onChange={e => update('reference', e.target.value)} required />
+        </div>
+        <div className="field">
+          <label>Weight of items</label>
+          <input value={form.weight} onChange={e => update('weight', e.target.value)} required />
+        </div>
+
+        <button type="submit" disabled={!canSubmit}>Save day sheet</button>
+      </form>
     </div>
   )
 }
 
 function App() {
+  const [page, setPage] = useState<'fit' | 'daysheet'>('fit')
+
   return (
     <div className="login-wrapper">
-      <FitToDrivePage />
+      {page === 'fit' ? (
+        <FitToDrivePage onComplete={() => setPage('daysheet')} />
+      ) : (
+        <JobDaySheetPage />
+      )}
     </div>
   )
 }
