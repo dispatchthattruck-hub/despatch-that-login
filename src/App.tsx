@@ -141,7 +141,7 @@ function JobDaySheetPage() {
             <label>Reference numbers</label>
             <input value={form.reference} onChange={e => update('reference', e.target.value)} required />
           </div>
-          <div className="field full">
+          <div className="field">
             <label>Weight of items</label>
             <input value={form.weight} onChange={e => update('weight', e.target.value)} required />
           </div>
