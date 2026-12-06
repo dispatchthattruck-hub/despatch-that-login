@@ -51,16 +51,6 @@ body {
     max-width: 900px;
     width: 100%;
   }
-
-  .form-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.25rem 1.5rem;
-  }
-
-  .form-grid .field {
-    margin-bottom: 0;
-  }
 }
 
 .logo {
@@ -104,43 +94,17 @@ body {
   color: transparent;
 }
 
-.subtitle {
-  color: var(--muted);
-  text-align: center;
-  margin-bottom: 2rem;
-  font-size: 0.95rem;
-}
-
-.field { margin-bottom: 1.25rem; }
-
-label {
-  display: block;
-  font-size: 0.85rem;
-  margin-bottom: 0.4rem;
-  color: var(--muted);
-  font-weight: 600;
-}
-
-input {
-  width: 100%;
-  padding: 0.85rem 1rem;
-  background: var(--input);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  color: var(--text);
-  font-size: 1rem;
-  outline: none;
-  font-family: inherit;
-}
-
-input:focus { border-color: var(--accent); }
-
 .job-block {
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 1.25rem;
   margin-bottom: 1.25rem;
   background: #111;
+}
+
+.job-block.selected {
+  border-color: var(--accent);
+  background: #0f1f1d;
 }
 
 .job-header {
@@ -153,21 +117,47 @@ input:focus { border-color: var(--accent); }
 .job-number {
   font-weight: 700;
   color: var(--accent);
-  font-size: 1rem;
+  font-size: 1.05rem;
 }
 
-.remove-btn {
-  background: transparent;
-  border: 1px solid var(--error);
-  color: var(--error);
-  padding: 0.35rem 0.75rem;
+.select-btn {
+  background: var(--accent);
+  color: #000;
+  border: none;
+  padding: 0.45rem 1rem;
   border-radius: 6px;
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 0.9rem;
+  font-weight: 700;
   cursor: pointer;
   width: auto;
   margin: 0;
   box-shadow: none;
+  font-family: 'Nunito', system-ui, sans-serif;
+}
+
+.added-badge {
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.job-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.95rem;
+}
+
+.detail-row .label {
+  color: var(--muted);
+  font-weight: 600;
+  min-width: 140px;
 }
 
 .checks {
@@ -225,49 +215,10 @@ button {
   box-shadow: 0 2px 8px rgba(0, 212, 200, 0.35);
 }
 
-button.secondary {
-  background: transparent;
-  color: var(--accent);
-  border: 1px solid var(--accent);
-  box-shadow: none;
-  margin-top: 0.75rem;
-}
-
 button:disabled { opacity: 0.45; cursor: not-allowed; }
-
-.error {
-  color: var(--error);
-  font-size: 0.9rem;
-  margin-bottom: 1rem;
-  text-align: center;
-}
-
-.success {
-  text-align: center;
-  padding: 1.5rem 0;
-}
-
-.success-icon {
-  width: 64px;
-  height: 64px;
-  margin: 0 auto 1rem;
-  background: var(--accent);
-  color: #000;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2rem;
-  font-weight: bold;
-}
-
-.success .muted {
-  color: var(--muted);
-  font-size: 0.9rem;
-  margin: 0.5rem 0 1.5rem;
-}
 
 @media (max-width: 480px) {
   .wordmark { font-size: 1.5rem; }
   .sphere { width: 60px; height: 60px; }
+  .detail-row { flex-direction: column; gap: 0.15rem; }
 }

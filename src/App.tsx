@@ -10,6 +10,7 @@ type Job = {
   product: string
   reference: string
   weight: string
+  selected: boolean
 }
 
 function Logo({ size = 'normal' }: { size?: 'normal' | 'small' }) {
@@ -100,34 +101,32 @@ function FitToDrivePage({ onComplete }: { onComplete: () => void }) {
 
 function JobDaySheetPage() {
   const [jobs, setJobs] = useState<Job[]>([
-    { id: 1, sendCustomer: '', sendAddress: '', recvCustomer: '', recvAddress: '', product: '', reference: '', weight: '' }
+    {
+      id: 1,
+      sendCustomer: 'Acme Metals',
+      sendAddress: '12 Industrial Rd, Smithfield NSW',
+      recvCustomer: 'Harbour Steel',
+      recvAddress: '45 Wharf St, Port Botany NSW',
+      product: 'Steel coil',
+      reference: 'PO-88421',
+      weight: '18.4 t',
+      selected: false,
+    },
+    {
+      id: 2,
+      sendCustomer: 'Pacific Timber',
+      sendAddress: '88 Mill Rd, Ingleburn NSW',
+      recvCustomer: 'Coastal Build',
+      recvAddress: '3 Dock Ave, Wollongong NSW',
+      product: 'Hardwood packs',
+      reference: 'PO-90112',
+      weight: '12.1 t',
+      selected: false,
+    },
   ])
 
-  const updateJob = (id: number, key: keyof Job, value: string) => {
-    setJobs(prev => prev.map(j => j.id === id ? { ...j, [key]: value } : j))
-  }
-
-  const addJob = () => {
-    setJobs(prev => [
-      ...prev,
-      { id: Date.now(), sendCustomer: '', sendAddress: '', recvCustomer: '', recvAddress: '', product: '', reference: '', weight: '' }
-    ])
-  }
-
-  const removeJob = (id: number) => {
-    if (jobs.length === 1) return
-    setJobs(prev => prev.filter(j => j.id !== id))
-  }
-
-  const allFilled = jobs.every(j =>
-    j.sendCustomer.trim() && j.sendAddress.trim() && j.recvCustomer.trim() &&
-    j.recvAddress.trim() && j.product.trim() && j.reference.trim() && j.weight.trim()
-  )
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!allFilled) return
-    alert(`${jobs.length} job(s) saved (demo)`)
+  const selectJob = (id: number) => {
+    setJobs(prev => prev.map(j => j.id === id ? { ...j, selected: true } : j))
   }
 
   return (
@@ -135,51 +134,29 @@ function JobDaySheetPage() {
       <Logo size="small" />
       <h2 className="page-title">Job Day Sheet</h2>
 
-      <form onSubmit={handleSubmit}>
-        {jobs.map((job, index) => (
-          <div key={job.id} className="job-block">
-            <div className="job-header">
-              <span className="job-number">Job {index + 1}</span>
-              {jobs.length > 1 && (
-                <button type="button" className="remove-btn" onClick={() => removeJob(job.id)}>Remove</button>
-              )}
-            </div>
-            <div className="form-grid">
-              <div className="field">
-                <label>Sending customer</label>
-                <input value={job.sendCustomer} onChange={e => updateJob(job.id, 'sendCustomer', e.target.value)} required />
-              </div>
-              <div className="field">
-                <label>Sending address</label>
-                <input value={job.sendAddress} onChange={e => updateJob(job.id, 'sendAddress', e.target.value)} required />
-              </div>
-              <div className="field">
-                <label>Receiving customer</label>
-                <input value={job.recvCustomer} onChange={e => updateJob(job.id, 'recvCustomer', e.target.value)} required />
-              </div>
-              <div className="field">
-                <label>Receiving address</label>
-                <input value={job.recvAddress} onChange={e => updateJob(job.id, 'recvAddress', e.target.value)} required />
-              </div>
-              <div className="field">
-                <label>Product picking up</label>
-                <input value={job.product} onChange={e => updateJob(job.id, 'product', e.target.value)} required />
-              </div>
-              <div className="field">
-                <label>Reference numbers</label>
-                <input value={job.reference} onChange={e => updateJob(job.id, 'reference', e.target.value)} required />
-              </div>
-              <div className="field">
-                <label>Weight of items</label>
-                <input value={job.weight} onChange={e => updateJob(job.id, 'weight', e.target.value)} required />
-              </div>
-            </div>
+      {jobs.map((job, index) => (
+        <div key={job.id} className={`job-block ${job.selected ? 'selected' : ''}`}>
+          <div className="job-header">
+            <span className="job-number">Job {index + 1}</span>
+            {job.selected ? (
+              <span className="added-badge">Added to run sheet</span>
+            ) : (
+              <button type="button" className="select-btn" onClick={() => selectJob(job.id)}>
+                Select
+              </button>
+            )}
           </div>
-        ))}
-
-        <button type="button" className="secondary" onClick={addJob}>Add another job</button>
-        <button type="submit" disabled={!allFilled}>Save day sheet</button>
-      </form>
+          <div className="job-details">
+            <div className="detail-row"><span className="label">Sending customer</span><span>{job.sendCustomer}</span></div>
+            <div className="detail-row"><span className="label">Sending address</span><span>{job.sendAddress}</span></div>
+            <div className="detail-row"><span className="label">Receiving customer</span><span>{job.recvCustomer}</span></div>
+            <div className="detail-row"><span className="label">Receiving address</span><span>{job.recvAddress}</span></div>
+            <div className="detail-row"><span className="label">Product</span><span>{job.product}</span></div>
+            <div className="detail-row"><span className="label">Reference</span><span>{job.reference}</span></div>
+            <div className="detail-row"><span className="label">Weight</span><span>{job.weight}</span></div>
+          </div>
+        </div>
+      ))}
     </div>
   )
 }
