@@ -3,6 +3,7 @@ import './App.css'
 
 type Job = {
   id: number
+  jobNumber: string
   sendCustomer: string
   sendContact: string
   sendPhone: string
@@ -103,14 +104,14 @@ function FitToDrivePage({ onComplete }: { onComplete: () => void }) {
   )
 }
 
-function JobDaySheetPage({ onContinue, selectedJobs, setSelectedJobs }: {
+function JobDaySheetPage({ onContinue, setSelectedJobs }: {
   onContinue: () => void
-  selectedJobs: Job[]
   setSelectedJobs: (jobs: Job[]) => void
 }) {
   const [jobs, setJobs] = useState<Job[]>([
     {
       id: 1,
+      jobNumber: 'DT-20261206-001',
       sendCustomer: 'Acme Metals',
       sendContact: 'James Carter',
       sendPhone: '0412 345 678',
@@ -126,6 +127,7 @@ function JobDaySheetPage({ onContinue, selectedJobs, setSelectedJobs }: {
     },
     {
       id: 2,
+      jobNumber: 'DT-20261206-002',
       sendCustomer: 'Pacific Timber',
       sendContact: 'Mark Wilson',
       sendPhone: '0431 222 111',
@@ -154,10 +156,10 @@ function JobDaySheetPage({ onContinue, selectedJobs, setSelectedJobs }: {
       <Logo size="small" />
       <h2 className="page-title">Job Day Sheet</h2>
 
-      {jobs.map((job, index) => (
+      {jobs.map((job) => (
         <div key={job.id} className={`job-block ${job.selected ? 'selected' : ''}`}>
           <div className="job-header">
-            <span className="job-number">Job {index + 1}</span>
+            <span className="job-number">{job.jobNumber}</span>
             {job.selected ? (
               <span className="added-badge">Added to run sheet</span>
             ) : (
@@ -201,7 +203,7 @@ function RunSheetPage({ jobs }: { jobs: Job[] }) {
         jobs.map((job, index) => (
           <div key={job.id} className="job-block selected">
             <div className="job-header">
-              <span className="job-number">Stop {index + 1}</span>
+              <span className="job-number">Stop {index + 1} — {job.jobNumber}</span>
             </div>
             <div className="job-details">
               <div className="detail-row"><span className="label">Sending customer</span><span>{job.sendCustomer}</span></div>
@@ -235,7 +237,6 @@ function App() {
       {page === 'daysheet' && (
         <JobDaySheetPage
           onContinue={() => setPage('runsheet')}
-          selectedJobs={selectedJobs}
           setSelectedJobs={setSelectedJobs}
         />
       )}
