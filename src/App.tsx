@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import './App.css'
 
 type Job = {
@@ -29,6 +29,8 @@ type RunStop = Job & {
   bgSendDepart?: string
   bgRecvArrive?: string
   bgRecvDepart?: string
+  sendSignature?: string
+  recvSignature?: string
 }
 
 function Logo({ size = 'normal' }: { size?: 'normal' | 'small' }) {
@@ -52,6 +54,83 @@ function Logo({ size = 'normal' }: { size?: 'normal' | 'small' }) {
         <circle cx="78" cy="78" r="3" fill="#ffffff" opacity="0.7" />
       </svg>
       <span className="wordmark">Despatch That</span>
+    </div>
+  )
+}
+
+function SignaturePad({ label, onChange }: { label: string; onChange: (data: string) => void }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const drawing = useRef(false)
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+    ctx.strokeStyle = '#00d4c8'
+    ctx.lineWidth = 2.5
+    ctx.lineCap = 'round'
+  }, [])
+
+  const getPos = (e: React.MouseEvent | React.TouchEvent) => {
+    const canvas = canvasRef.current!
+    const rect = canvas.getBoundingClientRect()
+    const clientX = 'touches' in e ? e.touches[0].clientX : e.clientX
+    const clientY = 'touches' in e ? e.touches[0].clientY : e.clientY
+    return { x: clientX - rect.left, y: clientY - rect.top }
+  }
+
+  const start = (e: React.MouseEvent | React.TouchEvent) => {
+    e.preventDefault()
+    drawing.current = true
+    const ctx = canvasRef.current!.getContext('2d')!
+    const { x, y } = getPos(e)
+    ctx.beginPath()
+    ctx.moveTo(x, y)
+  }
+
+  const move = (e: React.MouseEvent | React.TouchEvent) => {
+    if (!drawing.current) return
+    e.preventDefault()
+    const ctx = canvasRef.current!.getContext('2d')!
+    const { x, y } = getPos(e)
+    ctx.lineTo(x, y)
+    ctx.stroke()
+  }
+
+  const end = () => {
+    if (!drawing.current) return
+    drawing.current = false
+    const data = canvasRef.current!.toDataURL()
+    onChange(data)
+  }
+
+  const clear = () => {
+    const canvas = canvasRef.current!
+    const ctx = canvas.getContext('2d')!
+    ctx.clearRect(0, 0, canvas.width, canvas.height)
+    onChange('')
+  }
+
+  return (
+    <div className="sig-block">
+      <div className="sig-header">
+        <span className="label">{label}</span>
+        <button type="button" className="clear-sig" onClick={clear}>Clear</button>
+      </div>
+      <canvas
+        ref={canvasRef}
+        width={340}
+        height={120}
+        className="sig-canvas"
+        onMouseDown={start}
+        onMouseMove={move}
+        onMouseUp={end}
+        onMouseLeave={end}
+        onTouchStart={start}
+        onTouchMove={move}
+        onTouchEnd={end}
+      />
     </div>
   )
 }
@@ -232,6 +311,10 @@ function RunSheetPage({ jobs }: { jobs: Job[] }) {
     }))
   }
 
+  const updateSig = (id: number, field: 'sendSignature' | 'recvSignature', data: string) => {
+    setStops(prev => prev.map(s => s.id === id ? { ...s, [field]: data } : s))
+  }
+
   return (
     <div className="login-card fit-page">
       <Logo size="small" />
@@ -255,6 +338,7 @@ function RunSheetPage({ jobs }: { jobs: Job[] }) {
                 <span className="label">Depart</span>
                 <input type="time" value={job.sendDepart} onChange={e => updateTime(job.id, 'sendDepart', e.target.value)} />
               </div>
+              <SignaturePad label="Sending customer signature" onChange={data => updateSig(job.id, 'sendSignature', data)} />
               <div className="detail-row"><span className="label">Delivery suburb</span><span>{job.recvSuburb}</span></div>
               <div className="detail-row time-row">
                 <span className="label">Arrive</span>
@@ -264,6 +348,7 @@ function RunSheetPage({ jobs }: { jobs: Job[] }) {
                 <span className="label">Depart</span>
                 <input type="time" value={job.recvDepart} onChange={e => updateTime(job.id, 'recvDepart', e.target.value)} />
               </div>
+              <SignaturePad label="Receiving customer signature" onChange={data => updateSig(job.id, 'recvSignature', data)} />
             </div>
           </div>
         ))
