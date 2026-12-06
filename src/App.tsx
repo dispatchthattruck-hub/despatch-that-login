@@ -40,14 +40,14 @@ function FitToDrivePage() {
   const [submitted, setSubmitted] = useState(false)
 
   const allChecked = Object.values(checks).every(Boolean)
+  const canProceed = allChecked && declared
 
   const toggle = (key: keyof typeof checks) => {
     setChecks(prev => ({ ...prev, [key]: !prev[key] }))
   }
 
   const handleDeclare = () => {
-    if (!allChecked) return
-    setDeclared(true)
+    if (!canProceed) return
     setSubmitted(true)
   }
 
@@ -84,7 +84,11 @@ function FitToDrivePage() {
             </label>
           </div>
 
-          <button type="button" disabled={!allChecked || !declared} onClick={handleDeclare}>
+          {!canProceed && (
+            <p className="hard-rule">All items must be ticked to proceed</p>
+          )}
+
+          <button type="button" disabled={!canProceed} onClick={handleDeclare}>
             Submit declaration
           </button>
         </>

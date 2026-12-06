@@ -72,19 +72,11 @@ body {
   font-family: 'Nunito', system-ui, sans-serif;
   font-weight: 800;
   font-size: 1.6rem;
-  margin: 0.5rem 0 0.25rem;
+  margin: 0.5rem 0 1.5rem;
   background: linear-gradient(180deg, #ffffff 0%, #00d4c8 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-}
-
-.page-desc {
-  text-align: center;
-  color: var(--accent);
-  font-size: 0.95rem;
-  font-weight: 600;
-  margin-bottom: 1.5rem;
 }
 
 .subtitle {
@@ -145,9 +137,17 @@ input:focus { border-color: var(--accent); }
 }
 
 .declaration {
-  margin: 1rem 0 1.5rem;
+  margin: 1rem 0 1rem;
   padding-top: 1rem;
   border-top: 1px solid var(--border);
+}
+
+.hard-rule {
+  text-align: center;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0.5rem 0 0.75rem;
 }
 
 button {
@@ -173,7 +173,7 @@ button.secondary {
   margin-top: 0.75rem;
 }
 
-button:disabled { opacity: 0.5; cursor: not-allowed; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
 
 .error {
   color: var(--error);
