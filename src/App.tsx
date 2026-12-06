@@ -4,8 +4,12 @@ import './App.css'
 type Job = {
   id: number
   sendCustomer: string
+  sendContact: string
+  sendPhone: string
   sendAddress: string
   recvCustomer: string
+  recvContact: string
+  recvPhone: string
   recvAddress: string
   product: string
   reference: string
@@ -104,8 +108,12 @@ function JobDaySheetPage() {
     {
       id: 1,
       sendCustomer: 'Acme Metals',
+      sendContact: 'Tony Felton',
+      sendPhone: '0412 345 678',
       sendAddress: '12 Industrial Rd, Smithfield NSW',
       recvCustomer: 'Harbour Steel',
+      recvContact: 'Sarah Chen',
+      recvPhone: '0423 987 654',
       recvAddress: '45 Wharf St, Port Botany NSW',
       product: 'Steel coil',
       reference: 'PO-88421',
@@ -115,8 +123,12 @@ function JobDaySheetPage() {
     {
       id: 2,
       sendCustomer: 'Pacific Timber',
+      sendContact: 'Mark Wilson',
+      sendPhone: '0431 222 111',
       sendAddress: '88 Mill Rd, Ingleburn NSW',
       recvCustomer: 'Coastal Build',
+      recvContact: 'Lisa Nguyen',
+      recvPhone: '0455 888 999',
       recvAddress: '3 Dock Ave, Wollongong NSW',
       product: 'Hardwood packs',
       reference: 'PO-90112',
@@ -148,8 +160,12 @@ function JobDaySheetPage() {
           </div>
           <div className="job-details">
             <div className="detail-row"><span className="label">Sending customer</span><span>{job.sendCustomer}</span></div>
+            <div className="detail-row"><span className="label">Sending contact</span><span>{job.sendContact}</span></div>
+            <div className="detail-row"><span className="label">Sending phone</span><span>{job.sendPhone}</span></div>
             <div className="detail-row"><span className="label">Sending address</span><span>{job.sendAddress}</span></div>
             <div className="detail-row"><span className="label">Receiving customer</span><span>{job.recvCustomer}</span></div>
+            <div className="detail-row"><span className="label">Receiving contact</span><span>{job.recvContact}</span></div>
+            <div className="detail-row"><span className="label">Receiving phone</span><span>{job.recvPhone}</span></div>
             <div className="detail-row"><span className="label">Receiving address</span><span>{job.recvAddress}</span></div>
             <div className="detail-row"><span className="label">Product</span><span>{job.product}</span></div>
             <div className="detail-row"><span className="label">Reference</span><span>{job.reference}</span></div>
