@@ -108,7 +108,7 @@ function JobDaySheetPage() {
     {
       id: 1,
       sendCustomer: 'Acme Metals',
-      sendContact: 'Tony Felton',
+      sendContact: 'James Carter',
       sendPhone: '0412 345 678',
       sendAddress: '12 Industrial Rd, Smithfield NSW',
       recvCustomer: 'Harbour Steel',
