@@ -65,7 +65,6 @@ function FitToDrivePage() {
     <div className="login-card fit-page">
       <Logo size="small" />
       <h2 className="page-title">Fit to Drive</h2>
-      <p className="page-desc">HVNL fit-for-duty declaration</p>
 
       {!submitted ? (
         <>
