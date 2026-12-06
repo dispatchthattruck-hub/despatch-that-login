@@ -26,47 +26,7 @@ function Logo({ size = 'normal' }: { size?: 'normal' | 'small' }) {
   )
 }
 
-function LoginPage({ onLogin }: { onLogin: () => void }) {
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [error, setError] = useState('')
-  const [loading, setLoading] = useState(false)
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    setError('')
-    if (!email || !password) {
-      setError('Email and password required')
-      return
-    }
-    setLoading(true)
-    setTimeout(() => {
-      setLoading(false)
-      onLogin()
-    }, 600)
-  }
-
-  return (
-    <div className="login-card">
-      <Logo />
-      <p className="subtitle">Sign in to continue</p>
-      <form onSubmit={handleSubmit}>
-        <div className="field">
-          <label htmlFor="email">Email</label>
-          <input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required />
-        </div>
-        <div className="field">
-          <label htmlFor="password">Password</label>
-          <input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" required />
-        </div>
-        {error && <div className="error">{error}</div>}
-        <button type="submit" disabled={loading}>{loading ? 'Signing in…' : 'Log in'}</button>
-      </form>
-    </div>
-  )
-}
-
-function FitToDrivePage({ onBack }: { onBack: () => void }) {
+function FitToDrivePage() {
   const [checks, setChecks] = useState({
     fit: false,
     rest: false,
@@ -128,14 +88,12 @@ function FitToDrivePage({ onBack }: { onBack: () => void }) {
           <button type="button" disabled={!allChecked || !declared} onClick={handleDeclare}>
             Submit declaration
           </button>
-          <button type="button" className="secondary" onClick={onBack}>Back</button>
         </>
       ) : (
         <div className="success">
           <div className="success-icon">✓</div>
           <p>Fit to drive declaration submitted</p>
           <p className="muted">Recorded for HVNL compliance</p>
-          <button type="button" className="secondary" onClick={onBack}>Back to login</button>
         </div>
       )}
     </div>
@@ -143,15 +101,9 @@ function FitToDrivePage({ onBack }: { onBack: () => void }) {
 }
 
 function App() {
-  const [page, setPage] = useState<'login' | 'fit'>('login')
-
   return (
     <div className="login-wrapper">
-      {page === 'login' ? (
-        <LoginPage onLogin={() => setPage('fit')} />
-      ) : (
-        <FitToDrivePage onBack={() => setPage('login')} />
-      )}
+      <FitToDrivePage />
     </div>
   )
 }
