@@ -39,8 +39,8 @@ body {
   max-width: 480px;
 }
 
-/* Landscape / wider screens */
-@media (orientation: landscape) and (min-width: 800px) {
+/* Wide screens: iPad landscape + PC */
+@media (min-width: 800px) {
   .login-wrapper {
     padding: 1.5rem 2.5rem;
     align-items: flex-start;
