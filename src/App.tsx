@@ -103,7 +103,11 @@ function FitToDrivePage({ onComplete }: { onComplete: () => void }) {
   )
 }
 
-function JobDaySheetPage() {
+function JobDaySheetPage({ onContinue, selectedJobs, setSelectedJobs }: {
+  onContinue: () => void
+  selectedJobs: Job[]
+  setSelectedJobs: (jobs: Job[]) => void
+}) {
   const [jobs, setJobs] = useState<Job[]>([
     {
       id: 1,
@@ -138,8 +142,12 @@ function JobDaySheetPage() {
   ])
 
   const selectJob = (id: number) => {
-    setJobs(prev => prev.map(j => j.id === id ? { ...j, selected: true } : j))
+    const updated = jobs.map(j => j.id === id ? { ...j, selected: true } : j)
+    setJobs(updated)
+    setSelectedJobs(updated.filter(j => j.selected))
   }
+
+  const hasSelected = jobs.some(j => j.selected)
 
   return (
     <div className="login-card fit-page">
@@ -173,19 +181,66 @@ function JobDaySheetPage() {
           </div>
         </div>
       ))}
+
+      <button type="button" disabled={!hasSelected} onClick={onContinue}>
+        Continue to Run Sheet
+      </button>
+    </div>
+  )
+}
+
+function RunSheetPage({ jobs }: { jobs: Job[] }) {
+  return (
+    <div className="login-card fit-page">
+      <Logo size="small" />
+      <h2 className="page-title">Driver Run Sheet</h2>
+
+      {jobs.length === 0 ? (
+        <p className="hard-rule">No jobs selected</p>
+      ) : (
+        jobs.map((job, index) => (
+          <div key={job.id} className="job-block selected">
+            <div className="job-header">
+              <span className="job-number">Stop {index + 1}</span>
+            </div>
+            <div className="job-details">
+              <div className="detail-row"><span className="label">Sending customer</span><span>{job.sendCustomer}</span></div>
+              <div className="detail-row"><span className="label">Sending contact</span><span>{job.sendContact}</span></div>
+              <div className="detail-row"><span className="label">Sending phone</span><span>{job.sendPhone}</span></div>
+              <div className="detail-row"><span className="label">Sending address</span><span>{job.sendAddress}</span></div>
+              <div className="detail-row"><span className="label">Receiving customer</span><span>{job.recvCustomer}</span></div>
+              <div className="detail-row"><span className="label">Receiving contact</span><span>{job.recvContact}</span></div>
+              <div className="detail-row"><span className="label">Receiving phone</span><span>{job.recvPhone}</span></div>
+              <div className="detail-row"><span className="label">Receiving address</span><span>{job.recvAddress}</span></div>
+              <div className="detail-row"><span className="label">Product</span><span>{job.product}</span></div>
+              <div className="detail-row"><span className="label">Reference</span><span>{job.reference}</span></div>
+              <div className="detail-row"><span className="label">Weight</span><span>{job.weight}</span></div>
+            </div>
+          </div>
+        ))
+      )}
     </div>
   )
 }
 
 function App() {
-  const [page, setPage] = useState<'fit' | 'daysheet'>('fit')
+  const [page, setPage] = useState<'fit' | 'daysheet' | 'runsheet'>('fit')
+  const [selectedJobs, setSelectedJobs] = useState<Job[]>([])
 
   return (
     <div className="login-wrapper">
-      {page === 'fit' ? (
+      {page === 'fit' && (
         <FitToDrivePage onComplete={() => setPage('daysheet')} />
-      ) : (
-        <JobDaySheetPage />
+      )}
+      {page === 'daysheet' && (
+        <JobDaySheetPage
+          onContinue={() => setPage('runsheet')}
+          selectedJobs={selectedJobs}
+          setSelectedJobs={setSelectedJobs}
+        />
+      )}
+      {page === 'runsheet' && (
+        <RunSheetPage jobs={selectedJobs} />
       )}
     </div>
   )
