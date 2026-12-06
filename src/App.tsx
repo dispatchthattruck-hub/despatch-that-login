@@ -24,6 +24,13 @@ type Job = {
   selected: boolean
 }
 
+type RunStop = Job & {
+  bgSendArrive?: string
+  bgSendDepart?: string
+  bgRecvArrive?: string
+  bgRecvDepart?: string
+}
+
 function Logo({ size = 'normal' }: { size?: 'normal' | 'small' }) {
   return (
     <div className={`logo ${size}`}>
@@ -123,15 +130,15 @@ function JobDaySheetPage({ onContinue, setSelectedJobs }: {
       sendPhone: '0412 345 678',
       sendAddress: '12 Industrial Rd',
       sendSuburb: 'Smithfield NSW',
-      sendArrive: '07:30',
-      sendDepart: '08:15',
+      sendArrive: '',
+      sendDepart: '',
       recvCustomer: 'Harbour Steel',
       recvContact: 'Sarah Chen',
       recvPhone: '0423 987 654',
       recvAddress: '45 Wharf St',
       recvSuburb: 'Port Botany NSW',
-      recvArrive: '09:45',
-      recvDepart: '10:20',
+      recvArrive: '',
+      recvDepart: '',
       product: 'Steel coil',
       reference: 'PO-88421',
       weight: '18.4 t',
@@ -145,15 +152,15 @@ function JobDaySheetPage({ onContinue, setSelectedJobs }: {
       sendPhone: '0431 222 111',
       sendAddress: '88 Mill Rd',
       sendSuburb: 'Ingleburn NSW',
-      sendArrive: '11:00',
-      sendDepart: '11:40',
+      sendArrive: '',
+      sendDepart: '',
       recvCustomer: 'Coastal Build',
       recvContact: 'Lisa Nguyen',
       recvPhone: '0455 888 999',
       recvAddress: '3 Dock Ave',
       recvSuburb: 'Wollongong NSW',
-      recvArrive: '13:15',
-      recvDepart: '13:50',
+      recvArrive: '',
+      recvDepart: '',
       product: 'Hardwood packs',
       reference: 'PO-90112',
       weight: '12.1 t',
@@ -210,26 +217,53 @@ function JobDaySheetPage({ onContinue, setSelectedJobs }: {
 }
 
 function RunSheetPage({ jobs }: { jobs: Job[] }) {
+  const [stops, setStops] = useState<RunStop[]>(jobs)
+
+  const stamp = () => new Date().toISOString()
+
+  const updateTime = (id: number, field: 'sendArrive' | 'sendDepart' | 'recvArrive' | 'recvDepart', value: string) => {
+    setStops(prev => prev.map(s => {
+      if (s.id !== id) return s
+      const bgKey = field === 'sendArrive' ? 'bgSendArrive'
+        : field === 'sendDepart' ? 'bgSendDepart'
+        : field === 'recvArrive' ? 'bgRecvArrive'
+        : 'bgRecvDepart'
+      return { ...s, [field]: value, [bgKey]: stamp() }
+    }))
+  }
+
   return (
     <div className="login-card fit-page">
       <Logo size="small" />
       <h2 className="page-title">Driver Run Sheet</h2>
 
-      {jobs.length === 0 ? (
+      {stops.length === 0 ? (
         <p className="hard-rule">No jobs selected</p>
       ) : (
-        jobs.map((job, index) => (
+        stops.map((job, index) => (
           <div key={job.id} className="job-block selected">
             <div className="job-header">
               <span className="job-number">Stop {index + 1} — {job.jobNumber}</span>
             </div>
             <div className="job-details">
               <div className="detail-row"><span className="label">Pickup suburb</span><span>{job.sendSuburb}</span></div>
-              <div className="detail-row"><span className="label">Arrive</span><span>{job.sendArrive}</span></div>
-              <div className="detail-row"><span className="label">Depart</span><span>{job.sendDepart}</span></div>
+              <div className="detail-row time-row">
+                <span className="label">Arrive</span>
+                <input type="time" value={job.sendArrive} onChange={e => updateTime(job.id, 'sendArrive', e.target.value)} />
+              </div>
+              <div className="detail-row time-row">
+                <span className="label">Depart</span>
+                <input type="time" value={job.sendDepart} onChange={e => updateTime(job.id, 'sendDepart', e.target.value)} />
+              </div>
               <div className="detail-row"><span className="label">Delivery suburb</span><span>{job.recvSuburb}</span></div>
-              <div className="detail-row"><span className="label">Arrive</span><span>{job.recvArrive}</span></div>
-              <div className="detail-row"><span className="label">Depart</span><span>{job.recvDepart}</span></div>
+              <div className="detail-row time-row">
+                <span className="label">Arrive</span>
+                <input type="time" value={job.recvArrive} onChange={e => updateTime(job.id, 'recvArrive', e.target.value)} />
+              </div>
+              <div className="detail-row time-row">
+                <span className="label">Depart</span>
+                <input type="time" value={job.recvDepart} onChange={e => updateTime(job.id, 'recvDepart', e.target.value)} />
+              </div>
             </div>
           </div>
         ))
