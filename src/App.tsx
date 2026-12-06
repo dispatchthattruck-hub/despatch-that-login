@@ -8,10 +8,16 @@ type Job = {
   sendContact: string
   sendPhone: string
   sendAddress: string
+  sendSuburb: string
+  sendArrive: string
+  sendDepart: string
   recvCustomer: string
   recvContact: string
   recvPhone: string
   recvAddress: string
+  recvSuburb: string
+  recvArrive: string
+  recvDepart: string
   product: string
   reference: string
   weight: string
@@ -115,11 +121,17 @@ function JobDaySheetPage({ onContinue, setSelectedJobs }: {
       sendCustomer: 'Acme Metals',
       sendContact: 'James Carter',
       sendPhone: '0412 345 678',
-      sendAddress: '12 Industrial Rd, Smithfield NSW',
+      sendAddress: '12 Industrial Rd',
+      sendSuburb: 'Smithfield NSW',
+      sendArrive: '07:30',
+      sendDepart: '08:15',
       recvCustomer: 'Harbour Steel',
       recvContact: 'Sarah Chen',
       recvPhone: '0423 987 654',
-      recvAddress: '45 Wharf St, Port Botany NSW',
+      recvAddress: '45 Wharf St',
+      recvSuburb: 'Port Botany NSW',
+      recvArrive: '09:45',
+      recvDepart: '10:20',
       product: 'Steel coil',
       reference: 'PO-88421',
       weight: '18.4 t',
@@ -131,11 +143,17 @@ function JobDaySheetPage({ onContinue, setSelectedJobs }: {
       sendCustomer: 'Pacific Timber',
       sendContact: 'Mark Wilson',
       sendPhone: '0431 222 111',
-      sendAddress: '88 Mill Rd, Ingleburn NSW',
+      sendAddress: '88 Mill Rd',
+      sendSuburb: 'Ingleburn NSW',
+      sendArrive: '11:00',
+      sendDepart: '11:40',
       recvCustomer: 'Coastal Build',
       recvContact: 'Lisa Nguyen',
       recvPhone: '0455 888 999',
-      recvAddress: '3 Dock Ave, Wollongong NSW',
+      recvAddress: '3 Dock Ave',
+      recvSuburb: 'Wollongong NSW',
+      recvArrive: '13:15',
+      recvDepart: '13:50',
       product: 'Hardwood packs',
       reference: 'PO-90112',
       weight: '12.1 t',
@@ -206,17 +224,12 @@ function RunSheetPage({ jobs }: { jobs: Job[] }) {
               <span className="job-number">Stop {index + 1} — {job.jobNumber}</span>
             </div>
             <div className="job-details">
-              <div className="detail-row"><span className="label">Sending customer</span><span>{job.sendCustomer}</span></div>
-              <div className="detail-row"><span className="label">Sending contact</span><span>{job.sendContact}</span></div>
-              <div className="detail-row"><span className="label">Sending phone</span><span>{job.sendPhone}</span></div>
-              <div className="detail-row"><span className="label">Sending address</span><span>{job.sendAddress}</span></div>
-              <div className="detail-row"><span className="label">Receiving customer</span><span>{job.recvCustomer}</span></div>
-              <div className="detail-row"><span className="label">Receiving contact</span><span>{job.recvContact}</span></div>
-              <div className="detail-row"><span className="label">Receiving phone</span><span>{job.recvPhone}</span></div>
-              <div className="detail-row"><span className="label">Receiving address</span><span>{job.recvAddress}</span></div>
-              <div className="detail-row"><span className="label">Product</span><span>{job.product}</span></div>
-              <div className="detail-row"><span className="label">Reference</span><span>{job.reference}</span></div>
-              <div className="detail-row"><span className="label">Weight</span><span>{job.weight}</span></div>
+              <div className="detail-row"><span className="label">Pickup suburb</span><span>{job.sendSuburb}</span></div>
+              <div className="detail-row"><span className="label">Arrive</span><span>{job.sendArrive}</span></div>
+              <div className="detail-row"><span className="label">Depart</span><span>{job.sendDepart}</span></div>
+              <div className="detail-row"><span className="label">Delivery suburb</span><span>{job.recvSuburb}</span></div>
+              <div className="detail-row"><span className="label">Arrive</span><span>{job.recvArrive}</span></div>
+              <div className="detail-row"><span className="label">Depart</span><span>{job.recvDepart}</span></div>
             </div>
           </div>
         ))
