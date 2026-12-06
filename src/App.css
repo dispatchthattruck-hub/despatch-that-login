@@ -30,6 +30,10 @@
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
 }
 
+.fit-page {
+  max-width: 480px;
+}
+
 .logo {
   display: flex;
   align-items: center;
@@ -37,6 +41,9 @@
   gap: 0.75rem;
   margin-bottom: 0.5rem;
 }
+
+.logo.small .sphere { width: 48px; height: 48px; }
+.logo.small .wordmark { font-size: 1.25rem; }
 
 .sphere {
   width: 72px;
@@ -54,7 +61,19 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  text-shadow: 0 0 20px rgba(0, 212, 200, 0.25);
+}
+
+.page-title {
+  text-align: center;
+  font-size: 1.5rem;
+  margin: 0.5rem 0 0.25rem;
+}
+
+.page-desc {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
 }
 
 .subtitle {
@@ -73,7 +92,8 @@ label {
   color: var(--muted);
 }
 
-input {
+input[type="email"],
+input[type="password"] {
   width: 100%;
   padding: 0.85rem 1rem;
   background: var(--input);
@@ -85,6 +105,37 @@ input {
 }
 
 input:focus { border-color: var(--accent); }
+
+.checks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  color: var(--text);
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.check-row input[type="checkbox"] {
+  margin-top: 0.2rem;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.declaration {
+  margin: 1rem 0 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
 
 button {
   width: 100%;
@@ -100,13 +151,46 @@ button {
   box-shadow: 0 2px 8px rgba(0, 212, 200, 0.35);
 }
 
-button:disabled { opacity: 0.6; cursor: not-allowed; }
+button.secondary {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  box-shadow: none;
+  margin-top: 0.75rem;
+}
+
+button:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .error {
   color: var(--error);
   font-size: 0.9rem;
   margin-bottom: 1rem;
   text-align: center;
+}
+
+.success {
+  text-align: center;
+  padding: 1.5rem 0;
+}
+
+.success-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1rem;
+  background: var(--accent);
+  color: #000;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.success .muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0.5rem 0 1.5rem;
 }
 
 @media (max-width: 480px) {
