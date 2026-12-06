@@ -1,6 +1,17 @@
 import { useState } from 'react'
 import './App.css'
 
+type Job = {
+  id: number
+  sendCustomer: string
+  sendAddress: string
+  recvCustomer: string
+  recvAddress: string
+  product: string
+  reference: string
+  weight: string
+}
+
 function Logo({ size = 'normal' }: { size?: 'normal' | 'small' }) {
   return (
     <div className={`logo ${size}`}>
@@ -88,26 +99,35 @@ function FitToDrivePage({ onComplete }: { onComplete: () => void }) {
 }
 
 function JobDaySheetPage() {
-  const [form, setForm] = useState({
-    sendCustomer: '',
-    sendAddress: '',
-    recvCustomer: '',
-    recvAddress: '',
-    product: '',
-    reference: '',
-    weight: '',
-  })
+  const [jobs, setJobs] = useState<Job[]>([
+    { id: 1, sendCustomer: '', sendAddress: '', recvCustomer: '', recvAddress: '', product: '', reference: '', weight: '' }
+  ])
 
-  const update = (key: keyof typeof form, value: string) => {
-    setForm(prev => ({ ...prev, [key]: value }))
+  const updateJob = (id: number, key: keyof Job, value: string) => {
+    setJobs(prev => prev.map(j => j.id === id ? { ...j, [key]: value } : j))
   }
 
-  const canSubmit = Object.values(form).every(v => v.trim() !== '')
+  const addJob = () => {
+    setJobs(prev => [
+      ...prev,
+      { id: Date.now(), sendCustomer: '', sendAddress: '', recvCustomer: '', recvAddress: '', product: '', reference: '', weight: '' }
+    ])
+  }
+
+  const removeJob = (id: number) => {
+    if (jobs.length === 1) return
+    setJobs(prev => prev.filter(j => j.id !== id))
+  }
+
+  const allFilled = jobs.every(j =>
+    j.sendCustomer.trim() && j.sendAddress.trim() && j.recvCustomer.trim() &&
+    j.recvAddress.trim() && j.product.trim() && j.reference.trim() && j.weight.trim()
+  )
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    if (!canSubmit) return
-    alert('Day sheet saved (demo)')
+    if (!allFilled) return
+    alert(`${jobs.length} job(s) saved (demo)`)
   }
 
   return (
@@ -116,38 +136,49 @@ function JobDaySheetPage() {
       <h2 className="page-title">Job Day Sheet</h2>
 
       <form onSubmit={handleSubmit}>
-        <div className="form-grid">
-          <div className="field">
-            <label>Sending customer</label>
-            <input value={form.sendCustomer} onChange={e => update('sendCustomer', e.target.value)} required />
+        {jobs.map((job, index) => (
+          <div key={job.id} className="job-block">
+            <div className="job-header">
+              <span className="job-number">Job {index + 1}</span>
+              {jobs.length > 1 && (
+                <button type="button" className="remove-btn" onClick={() => removeJob(job.id)}>Remove</button>
+              )}
+            </div>
+            <div className="form-grid">
+              <div className="field">
+                <label>Sending customer</label>
+                <input value={job.sendCustomer} onChange={e => updateJob(job.id, 'sendCustomer', e.target.value)} required />
+              </div>
+              <div className="field">
+                <label>Sending address</label>
+                <input value={job.sendAddress} onChange={e => updateJob(job.id, 'sendAddress', e.target.value)} required />
+              </div>
+              <div className="field">
+                <label>Receiving customer</label>
+                <input value={job.recvCustomer} onChange={e => updateJob(job.id, 'recvCustomer', e.target.value)} required />
+              </div>
+              <div className="field">
+                <label>Receiving address</label>
+                <input value={job.recvAddress} onChange={e => updateJob(job.id, 'recvAddress', e.target.value)} required />
+              </div>
+              <div className="field">
+                <label>Product picking up</label>
+                <input value={job.product} onChange={e => updateJob(job.id, 'product', e.target.value)} required />
+              </div>
+              <div className="field">
+                <label>Reference numbers</label>
+                <input value={job.reference} onChange={e => updateJob(job.id, 'reference', e.target.value)} required />
+              </div>
+              <div className="field">
+                <label>Weight of items</label>
+                <input value={job.weight} onChange={e => updateJob(job.id, 'weight', e.target.value)} required />
+              </div>
+            </div>
           </div>
-          <div className="field">
-            <label>Sending address</label>
-            <input value={form.sendAddress} onChange={e => update('sendAddress', e.target.value)} required />
-          </div>
-          <div className="field">
-            <label>Receiving customer</label>
-            <input value={form.recvCustomer} onChange={e => update('recvCustomer', e.target.value)} required />
-          </div>
-          <div className="field">
-            <label>Receiving address</label>
-            <input value={form.recvAddress} onChange={e => update('recvAddress', e.target.value)} required />
-          </div>
-          <div className="field">
-            <label>Product picking up</label>
-            <input value={form.product} onChange={e => update('product', e.target.value)} required />
-          </div>
-          <div className="field">
-            <label>Reference numbers</label>
-            <input value={form.reference} onChange={e => update('reference', e.target.value)} required />
-          </div>
-          <div className="field">
-            <label>Weight of items</label>
-            <input value={form.weight} onChange={e => update('weight', e.target.value)} required />
-          </div>
-        </div>
+        ))}
 
-        <button type="submit" disabled={!canSubmit}>Save day sheet</button>
+        <button type="button" className="secondary" onClick={addJob}>Add another job</button>
+        <button type="submit" disabled={!allFilled}>Save day sheet</button>
       </form>
     </div>
   )
